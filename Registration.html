@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Creda Chain</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .auth-card {
+            background: rgba(45, 48, 71, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .auth-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .auth-logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .auth-subtitle {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-top: 8px;
+        }
+
+        .progress-container {
+            margin-bottom: 30px;
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        .progress-steps::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1;
+        }
+
+        .progress-bar {
+            position: absolute;
+            top: 15px;
+            left: 0;
+            height: 2px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+            z-index: 2;
+            transition: width 0.3s ease;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 3;
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .step.active .step-number {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+            box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.2);
+        }
+
+        .step.completed .step-number {
+            background: var(--success);
+            box-shadow: 0 0 0 4px rgba(46, 204, 113, 0.2);
+        }
+
+        .step.completed .step-number::after {
+            content: '✓';
+            color: white;
+        }
+
+        .step-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .step.active .step-label {
+            color: var(--text-light);
+        }
+
+        .form-step {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-step.active {
+            display: block;
+        }
+
+        .step-title {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            color: var(--text-light);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .form-control::placeholder {
+            color: var(--text-muted);
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .password-strength {
+            margin-top: 8px;
+        }
+
+        .strength-bar {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 5px;
+        }
+
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .strength-text {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .strength-weak .strength-fill {
+            background: var(--danger);
+            width: 33%;
+        }
+
+        .strength-medium .strength-fill {
+            background: var(--warning);
+            width: 66%;
+        }
+
+        .strength-strong .strength-fill {
+            background: var(--success);
+            width: 100%;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            margin-top: 2px;
+            accent-color: var(--primary-blue);
+        }
+
+        .checkbox-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.4;
+        }
+
+        .checkbox-label a {
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .checkbox-label a:hover {
+            text-decoration: underline;
+        }
+
+        .verification-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .verification-option {
+            flex: 1;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .verification-option:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .verification-option.active {
+            background: rgba(52, 152, 219, 0.2);
+            border-color: var(--primary-blue);
+        }
+
+        .verification-icon {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .verification-label {
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .form-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 14px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .auth-footer p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .auth-footer a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .whatsapp-notice {
+            background: rgba(37, 211, 102, 0.1);
+            border: 1px solid rgba(37, 211, 102, 0.3);
+            border-radius: 8px;
+            padding: 12px 15px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .whatsapp-notice i {
+            color: #25D366;
+            font-size: 1.2rem;
+        }
+
+        .whatsapp-notice p {
+            font-size: 0.85rem;
+            margin: 0;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 30px 20px;
+            }
+            
+            .progress-steps {
+                gap: 5px;
+            }
+            
+            .step-label {
+                font-size: 0.7rem;
+            }
+            
+            .verification-options {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Auth Container -->
+    <section class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <div class="logo-icon"></div>
+                    <span class="auth-logo-text">Creda Chain</span>
+                </div>
+                <p class="auth-subtitle">Join the future of secure blockchain payments</p>
+            </div>
+            
+            <!-- Progress Steps -->
+            <div class="progress-container">
+                <div class="progress-steps">
+                    <div class="progress-bar" id="progressBar" style="width: 33%;"></div>
+                    <div class="step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Personal Info</div>
+                    </div>
+                    <div class="step" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Security</div>
+                    </div>
+                    <div class="step" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Verification</div>
+                    </div>
+                </div>
+            </div>
+            
+            <form id="signupForm">
+                <!-- Step 1: Personal Information -->
+                <div class="form-step active" data-step="1">
+                    <h3 class="step-title">Personal Information</h3>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="fullName">Full Name</label>
+                        <input type="text" class="form-control" id="fullName" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email Address</label>
+                        <input type="email" class="form-control" id="email" placeholder="your@email.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="phone">Phone Number</label>
+                        <div class="input-with-icon">
+                            <input type="tel" class="form-control" id="phone" placeholder="+234 800 000 0000" required>
+                            <i class="fas fa-phone input-icon"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="country">Country</label>
+                        <select class="form-control" id="country" required>
+                            <option value="">Select your country</option>
+                            <!-- African countries will be populated by JavaScript -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-navigation">
+                        <div></div> <!-- Spacer -->
+                        <button type="button" class="btn btn-primary" onclick="nextStep(2)">
+                            Continue <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Step 2: Security -->
+                <div class="form-step" data-step="2">
+                    <h3 class="step-title">Security Setup</h3>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="password">Password</label>
+                        <div class="input-with-icon">
+                            <input type="password" class="form-control" id="password" placeholder="Create a strong password" required minlength="8">
+                            <i class="fas fa-lock input-icon"></i>
+                        </div>
+                        <div class="password-strength">
+                            <div class="strength-bar">
+                                <div class="strength-fill"></div>
+                            </div>
+                            <div class="strength-text" id="strengthText">Password strength</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="confirmPassword">Confirm Password</label>
+                        <div class="input-with-icon">
+                            <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm your password" required>
+                            <i class="fas fa-lock input-icon"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="enable2FA" checked>
+                        <label for="enable2FA" class="checkbox-label">
+                            Enable Two-Factor Authentication (2FA) for enhanced security
+                        </label>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="backupWallet" required>
+                        <label for="backupWallet" class="checkbox-label">
+                            I understand I need to securely backup my wallet keys
+                        </label>
+                    </div>
+                    
+                    <div class="form-navigation">
+                        <button type="button" class="btn btn-outline" onclick="prevStep(1)">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button type="button" class="btn btn-primary" onclick="nextStep(3)">
+                            Continue <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Step 3: Verification -->
+                <div class="form-step" data-step="3">
+                    <h3 class="step-title">Account Verification</h3>
+                    
+                    <div class="whatsapp-notice">
+                        <i class="fab fa-whatsapp"></i>
+                        <p>We recommend WhatsApp for faster verification. Codes are delivered instantly.</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Verification Method</label>
+                        <div class="verification-options">
+                            <div class="verification-option active" data-method="whatsapp">
+                                <div class="verification-icon">
+                                    <i class="fab fa-whatsapp" style="color: #25D366;"></i>
+                                </div>
+                                <div class="verification-label">WhatsApp</div>
+                            </div>
+                            <div class="verification-option" data-method="sms">
+                                <div class="verification-icon">
+                                    <i class="fas fa-sms" style="color: var(--primary-blue);"></i>
+                                </div>
+                                <div class="verification-label">SMS</div>
+                            </div>
+                            <div class="verification-option" data-method="email">
+                                <div class="verification-icon">
+                                    <i class="fas fa-envelope" style="color: var(--primary-purple);"></i>
+                                </div>
+                                <div class="verification-label">Email</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="verificationCode">Verification Code</label>
+                        <div class="input-with-icon">
+                            <input type="text" class="form-control" id="verificationCode" placeholder="Enter 6-digit code" maxlength="6">
+                            <button type="button" class="btn btn-outline" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); padding: 8px 12px; font-size: 0.8rem;" onclick="sendVerificationCode()">
+                                Send Code
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="acceptTerms" required>
+                        <label for="acceptTerms" class="checkbox-label">
+                            I agree to the <a href="terms.html">Terms of Service</a> and 
+                            <a href="privacy.html">Privacy Policy</a>. I understand that Creda Chain 
+                            uses blockchain technology and I am responsible for securing my wallet keys.
+                        </label>
+                    </div>
+                    
+                    <div class="form-navigation">
+                        <button type="button" class="btn btn-outline" onclick="prevStep(2)">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-user-plus"></i> Create Account
+                        </button>
+                    </div>
+                </div>
+            </form>
+            
+            <div class="auth-footer">
+                <p>Already have an account? <a href="login.html">Sign in</a></p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // African countries list
+        const africanCountries = [
+            "Algeria", "Angola", "Benin", "Botswana", "Burkina Faso", "Burundi", "Cabo Verde", 
+            "Cameroon", "Central African Republic", "Chad", "Comoros", "Congo", "Côte d'Ivoire", 
+            "Democratic Republic of the Congo", "Djibouti", "Egypt", "Equatorial Guinea", "Eritrea", 
+            "Eswatini", "Ethiopia", "Gabon", "Gambia", "Ghana", "Guinea", "Guinea-Bissau", "Kenya", 
+            "Lesotho", "Liberia", "Libya", "Madagascar", "Malawi", "Mali", "Mauritania", "Mauritius", 
+            "Morocco", "Mozambique", "Namibia", "Niger", "Nigeria", "Rwanda", "São Tomé and Príncipe", 
+            "Senegal", "Seychelles", "Sierra Leone", "Somalia", "South Africa", "South Sudan", "Sudan", 
+            "Tanzania", "Togo", "Tunisia", "Uganda", "Zambia", "Zimbabwe"
+        ];
+
+        let currentStep = 1;
+        let verificationMethod = 'whatsapp';
+
+        // Initialize the form
+        document.addEventListener('DOMContentLoaded', function() {
+            // Populate countries dropdown
+            const countrySelect = document.getElementById('country');
+            africanCountries.forEach(country => {
+                const option = document.createElement('option');
+                option.value = country.toLowerCase().replace(/\s+/g, '-');
+                option.textContent = country;
+                countrySelect.appendChild(option);
+            });
+
+            // Set Nigeria as default
+            countrySelect.value = 'nigeria';
+
+            // Password strength checker
+            document.getElementById('password').addEventListener('input', function() {
+                checkPasswordStrength(this.value);
+            });
+
+            // Verification method selection
+            document.querySelectorAll('.verification-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('.verification-option').forEach(opt => {
+                        opt.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    verificationMethod = this.getAttribute('data-method');
+                });
+            });
+
+            // Form submission
+            document.getElementById('signupForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                createAccount();
+            });
+        });
+
+        function nextStep(step) {
+            if (!validateStep(currentStep)) {
+                return;
+            }
+            
+            // Update progress bar
+            const progressPercentage = (step - 1) * 33.33;
+            document.getElementById('progressBar').style.width = `${progressPercentage}%`;
+            
+            // Update steps
+            document.querySelectorAll('.step').forEach(stepEl => {
+                stepEl.classList.remove('active', 'completed');
+            });
+            
+            for (let i = 1; i <= step; i++) {
+                const stepEl = document.querySelector(`.step[data-step="${i}"]`);
+                if (i === step) {
+                    stepEl.classList.add('active');
+                } else {
+                    stepEl.classList.add('completed');
+                }
+            }
+            
+            // Show/hide forms
+            document.querySelectorAll('.form-step').forEach(form => {
+                form.classList.remove('active');
+            });
+            document.querySelector(`.form-step[data-step="${step}"]`).classList.add('active');
+            
+            currentStep = step;
+        }
+
+        function prevStep(step) {
+            // Update progress bar
+            const progressPercentage = (step - 1) * 33.33;
+            document.getElementById('progressBar').style.width = `${progressPercentage}%`;
+            
+            // Update steps
+            document.querySelectorAll('.step').forEach(stepEl => {
+                stepEl.classList.remove('active', 'completed');
+            });
+            
+            for (let i = 1; i <= step; i++) {
+                const stepEl = document.querySelector(`.step[data-step="${i}"]`);
+                if (i === step) {
+                    stepEl.classList.add('active');
+                } else {
+                    stepEl.classList.add('completed');
+                }
+            }
+            
+            // Show/hide forms
+            document.querySelectorAll('.form-step').forEach(form => {
+                form.classList.remove('active');
+            });
+            document.querySelector(`.form-step[data-step="${step}"]`).classList.add('active');
+            
+            currentStep = step;
+        }
+
+        function validateStep(step) {
+            switch(step) {
+                case 1:
+                    const fullName = document.getElementById('fullName').value.trim();
+                    const email = document.getElementById('email').value.trim();
+                    const phone = document.getElementById('phone').value.trim();
+                    
+                    if (!fullName || !email || !phone) {
+                        showError('Please fill in all required fields.');
+                        return false;
+                    }
+                    
+                    if (!validateEmail(email)) {
+                        showError('Please enter a valid email address.');
+                        return false;
+                    }
+                    
+                    if (!validatePhone(phone)) {
+                        showError('Please enter a valid phone number.');
+                        return false;
+                    }
+                    
+                    return true;
+                    
+                case 2:
+                    const password = document.getElementById('password').value;
+                    const confirmPassword = document.getElementById('confirmPassword').value;
+                    const backupWallet = document.getElementById('backupWallet').checked;
+                    
+                    if (!password || !confirmPassword) {
+                        showError('Please fill in all password fields.');
+                        return false;
+                    }
+                    
+                    if (password !== confirmPassword) {
+                        showError('Passwords do not match.');
+                        return false;
+                    }
+                    
+                    if (password.length < 8) {
+                        showError('Password must be at least 8 characters long.');
+                        return false;
+                    }
+                    
+                    if (!backupWallet) {
+                        showError('You must acknowledge the importance of backing up your wallet keys.');
+                        return false;
+                    }
+                    
+                    return true;
+                    
+                default:
+                    return true;
+            }
+        }
+
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function validatePhone(phone) {
+            // Basic international phone validation
+            const re = /^\+?[\d\s-()]{10,}$/;
+            return re.test(phone);
+        }
+
+        function checkPasswordStrength(password) {
+            const strengthContainer = document.querySelector('.password-strength');
+            const strengthFill = document.querySelector('.strength-fill');
+            const strengthText = document.getElementById('strengthText');
+            
+            let strength = 0;
+            let feedback = '';
+            
+            // Reset
+            strengthContainer.className = 'password-strength';
+            strengthFill.style.width = '0%';
+            
+            if (password.length >= 8) strength++;
+            if (password.match(/[a-z]+/)) strength++;
+            if (password.match(/[A-Z]+/)) strength++;
+            if (password.match(/[0-9]+/)) strength++;
+            if (password.match(/[!@#$%^&*(),.?":{}|<>]/)) strength++;
+            
+            if (strength > 4) {
+                strengthContainer.classList.add('strength-strong');
+                feedback = 'Strong password';
+            } else if (strength > 2) {
+                strengthContainer.classList.add('strength-medium');
+                feedback = 'Medium strength';
+            } else if (strength > 0) {
+                strengthContainer.classList.add('strength-weak');
+                feedback = 'Weak password';
+            } else {
+                feedback = 'Password strength';
+            }
+            
+            strengthText.textContent = feedback;
+        }
+
+        function sendVerificationCode() {
+            const phone = document.getElementById('phone').value;
+            if (!phone) {
+                showError('Please enter your phone number first.');
+                return;
+            }
+            
+            // Simulate sending verification code
+            const methodName = verificationMethod === 'whatsapp' ? 'WhatsApp' : 
+                              verificationMethod === 'sms' ? 'SMS' : 'Email';
+            
+            // Show loading state
+            const sendButton = document.querySelector('.btn-outline');
+            const originalText = sendButton.innerHTML;
+            sendButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            sendButton.disabled = true;
+            
+            setTimeout(() => {
+                sendButton.innerHTML = originalText;
+                sendButton.disabled = false;
+                showSuccess(`Verification code sent to your ${methodName}!`);
+            }, 2000);
+        }
+
+        function createAccount() {
+            if (!validateStep(3)) {
+                return;
+            }
+            
+            const verificationCode = document.getElementById('verificationCode').value;
+            const acceptTerms = document.getElementById('acceptTerms').checked;
+            
+            if (!verificationCode) {
+                showError('Please enter the verification code.');
+                return;
+            }
+            
+            if (!acceptTerms) {
+                showError('You must accept the Terms of Service and Privacy Policy.');
+                return;
+            }
+            
+            // Simulate account creation
+            const submitButton = document.querySelector('button[type="submit"]');
+            const originalText = submitButton.innerHTML;
+            submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+            submitButton.disabled = true;
+            
+            setTimeout(() => {
+                // Generate random wallet address
+                const walletAddress = '0x' + Math.random().toString(16).substr(2, 40);
+                
+                // Show success message
+                showSuccess('Account created successfully! Redirecting to dashboard...');
+                
+                // Redirect to dashboard after delay
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 2000);
+            }, 3000);
+        }
+
+        function showError(message) {
+            // Create error toast
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: var(--danger);
+                color: white;
+                padding: 15px 20px;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                z-index: 1000;
+                max-width: 300px;
+                animation: slideIn 0.3s ease;
+            `;
+            toast.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 5000);
+        }
+
+        function showSuccess(message) {
+            // Create success toast
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: var(--success);
+                color: white;
+                padding: 15px 20px;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                z-index: 1000;
+                max-width: 300px;
+                animation: slideIn 0.3s ease;
+            `;
+            toast.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-check-circle"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

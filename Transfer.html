@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Money Transfer - Creda Chain</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --royal-blue: #4169E1;
+            --royal-blue-dark: #1E3A8A;
+            --royal-blue-light: #6495ED;
+            --royal-blue-bright: #1E40AF;
+            --royal-blue-accent: #3B82F6;
+            --text-light: #F8FAFC;
+            --text-muted: #CBD5E1;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 50%, #1E40AF 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--royal-blue), var(--royal-blue-light));
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 4px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--text-light);
+            background: rgba(65, 105, 225, 0.2);
+        }
+
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--royal-blue);
+            color: var(--royal-blue);
+        }
+
+        .btn-outline:hover {
+            background: rgba(65, 105, 225, 0.1);
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 0.85rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--royal-blue), var(--royal-blue-light));
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .dashboard {
+            padding: 120px 0 50px;
+        }
+
+        .dashboard-container {
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .dashboard-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, var(--royal-blue), var(--royal-blue-light));
+        }
+
+        .dashboard-header {
+            padding: 25px 30px;
+            background: rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .dashboard-title h2 {
+            background: linear-gradient(135deg, var(--royal-blue), var(--royal-blue-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .dashboard-title p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .dashboard-nav {
+            display: flex;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 5px;
+        }
+
+        .dashboard-nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .dashboard-nav a.active {
+            background: linear-gradient(135deg, var(--royal-blue), var(--royal-blue-light));
+            color: white;
+            box-shadow: 0 4px 15px rgba(65, 105, 225, 0.3);
+        }
+
+        .dashboard-content {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+
+        .wallet-panel {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .wallet-balance {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .balance-amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 10px 0;
+            background: linear-gradient(135deg, var(--royal-blue), var(--royal-blue-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .benefits-card {
+            background: linear-gradient(135deg, rgba(65, 105, 225, 0.1), rgba(65, 105, 225, 0.05));
+            border: 1px solid rgba(65, 105, 225, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .benefits-card h4 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: var(--royal-blue-light);
+        }
+
+        .benefits-list {
+            list-style: none;
+        }
+
+        .benefits-list li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .benefits-list li:before {
+            content: '✓';
+            color: var(--royal-blue-light);
+            font-weight: bold;
+        }
+
+        .transfer-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .transfer-option {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 25px 20px;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .transfer-option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .transfer-option:hover::before {
+            left: 100%;
+        }
+        
+        .transfer-option:hover, .transfer-option.active {
+            border-color: var(--royal-blue);
+            background: rgba(65, 105, 225, 0.15);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(65, 105, 225, 0.2);
+        }
+        
+        .transfer-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--royal-blue), var(--royal-blue-light));
+            color: white;
+        }
+        
+        .beneficiary-list {
+            margin: 20px 0;
+        }
+        
+        .beneficiary-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid transparent;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .beneficiary-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .beneficiary-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--royal-blue), var(--royal-blue-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: white;
+        }
+        
+        .fee-calculator {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .fee-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .fee-item:last-child {
+            border-bottom: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .limit-info {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: 12px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .main-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .payment-form {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .form-header i {
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--royal-blue), var(--royal-blue-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .form-header h3 {
+            color: var(--text-light);
+            font-size: 1.4rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            color: var(--text-light);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--royal-blue);
+            box-shadow: 0 0 0 3px rgba(65, 105, 225, 0.2);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .activity-feed {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .activity-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .activity-header i {
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, var(--royal-blue), var(--royal-blue-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .activity-header h3 {
+            color: var(--text-light);
+            font-size: 1.2rem;
+        }
+
+        .activity-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            margin-bottom: 10px;
+        }
+
+        .activity-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .activity-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-content p {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .activity-content .text-muted {
+            font-size: 0.85rem;
+            margin-top: 4px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-success {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+
+        footer {
+            background: rgba(30, 41, 59, 0.95);
+            padding: 20px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .copyright p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* PIN Modal Styles */
+        .pin-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pin-container {
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 400px;
+            width: 90%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .pin-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .pin-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--royal-blue), var(--royal-blue-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .pin-header p {
+            color: var(--text-muted);
+        }
+
+        .pin-inputs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .pin-input {
+            width: 50px;
+            height: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-light);
+            font-size: 1.5rem;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .pin-input:focus {
+            outline: none;
+            border-color: var(--royal-blue);
+            background: rgba(65, 105, 225, 0.1);
+        }
+
+        .pin-input.active {
+            border-color: var(--royal-blue);
+            background: rgba(65, 105, 225, 0.1);
+        }
+
+        .pin-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .pin-actions .btn {
+            flex: 1;
+        }
+
+        .pin-error {
+            color: var(--danger);
+            text-align: center;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        /* Success Modal */
+        .success-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .success-container {
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--success), #059669);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .success-details {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .success-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .success-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .dashboard-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .transfer-options {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .dashboard-nav {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .transfer-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .dashboard-content {
+                padding: 20px;
+            }
+            
+            .pin-inputs {
+                gap: 10px;
+            }
+            
+            .pin-input {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon"></div>
+                    <span>Creda Chain</span>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="transfer.html" class="active">Transfer</a></li>
+                        <li><a href="convert.html">Convert</a></li>
+                        <li><a href="transactions.html">Transactions</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <span class="text-muted" id="userBalance">Balance: ₦0.00</span>
+                    <a href="dashboard.html" class="btn btn-outline btn-sm">Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="dashboard">
+        <div class="container">
+            <div class="dashboard-container">
+                <div class="dashboard-header">
+                    <div class="dashboard-title">
+                        <h2>Money Transfer</h2>
+                        <p>Send money to bank accounts or Creda Chain users</p>
+                    </div>
+                    <div class="dashboard-nav">
+                        <a href="transfer.html" class="active">Transfer</a>
+                        <a href="convert.html">Convert</a>
+                        <a href="airtime.html">Airtime</a>
+                        <a href="data.html">Data</a>
+                    </div>
+                </div>
+                
+                <div class="dashboard-content">
+                    <div class="wallet-panel">
+                        <div class="wallet-balance">
+                            <p class="text-muted">Available Balance</p>
+                            <div class="balance-amount" id="balanceAmount">₦0.00</div>
+                            <p class="text-muted">Secure • Fast • Reliable</p>
+                        </div>
+                        
+                        <div class="benefits-card">
+                            <h4>
+                                <i class="fas fa-shield-alt"></i>
+                                Transfer Limits
+                            </h4>
+                            <ul class="benefits-list">
+                                <li>Daily Limit: ₦5,000,000</li>
+                                <li>Single Transfer: ₦2,000,000</li>
+                                <li>Minimum Transfer: ₦100</li>
+                                <li>Zero Failed Transactions</li>
+                            </ul>
+                        </div>
+
+                        <div class="limit-info">
+                            <h4><i class="fas fa-lock"></i> PIN Security</h4>
+                            <p style="margin: 10px 0 0; font-size: 0.9rem;">
+                                All transfers require a 4-digit PIN for security. Your first transfer will prompt you to create a PIN.
+                            </p>
+                        </div>
+                        
+                        <div style="margin-top: 20px;">
+                            <h4>Quick Actions</h4>
+                            <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 15px;">
+                                <button class="btn btn-outline btn-sm" onclick="fillRecipient('bank')">
+                                    <i class="fas fa-university"></i> Bank Transfer
+                                </button>
+                                <button class="btn btn-outline btn-sm" onclick="fillRecipient('creda')">
+                                    <i class="fas fa-user"></i> Creda User
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="main-panel">
+                        <div class="payment-form">
+                            <div class="form-header">
+                                <i class="fas fa-paper-plane"></i>
+                                <h3>Send Money</h3>
+                            </div>
+                            <form id="transferForm">
+                                <div class="form-group">
+                                    <label class="form-label">Transfer Type</label>
+                                    <div class="transfer-options">
+                                        <div class="transfer-option active" data-type="bank">
+                                            <div class="transfer-icon">
+                                                <i class="fas fa-university"></i>
+                                            </div>
+                                            <span>Bank Transfer</span>
+                                        </div>
+                                        <div class="transfer-option" data-type="creda">
+                                            <div class="transfer-icon">
+                                                <i class="fas fa-user"></i>
+                                            </div>
+                                            <span>Creda User</span>
+                                        </div>
+                                        <div class="transfer-option" data-type="international">
+                                            <div class="transfer-icon">
+                                                <i class="fas fa-globe"></i>
+                                            </div>
+                                            <span>International</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div id="bankForm" class="transfer-form">
+                                    <div class="form-group">
+                                        <label class="form-label" for="bankName">Select Bank</label>
+                                        <select class="form-control" id="bankName" required>
+                                            <option value="">Choose Bank</option>
+                                            <option value="access">Access Bank</option>
+                                            <option value="zenith">Zenith Bank</option>
+                                            <option value="uba">United Bank for Africa (UBA)</option>
+                                            <option value="firstbank">First Bank of Nigeria</option>
+                                            <option value="gtbank">Guaranty Trust Bank (GTB)</option>
+                                            <option value="ecobank">Ecobank Nigeria</option>
+                                            <option value="fidelity">Fidelity Bank</option>
+                                            <option value="union">Union Bank</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label" for="accountNumber">Account Number</label>
+                                        <input type="text" class="form-control" id="accountNumber" placeholder="Enter account number" required>
+                                        <button type="button" class="btn btn-outline btn-sm" style="margin-top: 8px; width: 100%;" onclick="verifyAccount()">
+                                            <i class="fas fa-check-circle"></i> Verify Account
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="form-group" id="accountNameGroup" style="display: none;">
+                                        <label class="form-label">Account Name</label>
+                                        <div class="form-control" style="background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.3);">
+                                            <span id="accountName">-</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div id="credaForm" class="transfer-form" style="display: none;">
+                                    <div class="form-group">
+                                        <label class="form-label" for="credaId">Creda ID, Email or Phone</label>
+                                        <input type="text" class="form-control" id="credaId" placeholder="Enter Creda ID, email or phone number">
+                                        <button type="button" class="btn btn-outline btn-sm" style="margin-top: 8px; width: 100%;" onclick="findCredaUser()">
+                                            <i class="fas fa-search"></i> Find User
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="beneficiary-list" id="savedBeneficiaries">
+                                        <h4>Saved Beneficiaries</h4>
+                                        <div class="beneficiary-item" onclick="selectBeneficiary('John Doe', 'john@email.com')">
+                                            <div class="beneficiary-avatar">JD</div>
+                                            <div>
+                                                <p style="margin: 0; font-weight: 600;">John Doe</p>
+                                                <p style="margin: 0; color: var(--text-muted); font-size: 0.8rem;">john@email.com</p>
+                                            </div>
+                                        </div>
+                                        <div class="beneficiary-item" onclick="selectBeneficiary('Sarah Smith', 'sarah@email.com')">
+                                            <div class="beneficiary-avatar">SS</div>
+                                            <div>
+                                                <p style="margin: 0; font-weight: 600;">Sarah Smith</p>
+                                                <p style="margin: 0; color: var(--text-muted); font-size: 0.8rem;">sarah@email.com</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label" for="amount">Amount (₦)</label>
+                                    <input type="number" class="form-control" id="amount" placeholder="Enter amount" required min="100" max="2000000">
+                                    <small class="text-muted">Minimum: ₦100 | Maximum: ₦2,000,000 per transaction</small>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label" for="description">Description (Optional)</label>
+                                    <input type="text" class="form-control" id="description" placeholder="What's this transfer for?">
+                                </div>
+                                
+                                <div class="fee-calculator">
+                                    <h4>Transfer Summary</h4>
+                                    <div class="fee-item">
+                                        <span>Amount:</span>
+                                        <span id="summaryAmount">₦0.00</span>
+                                    </div>
+                                    <div class="fee-item">
+                                        <span>Transfer Fee:</span>
+                                        <span id="transferFee">₦0.00</span>
+                                    </div>
+                                    <div class="fee-item">
+                                        <span>Blockchain Fee:</span>
+                                        <span id="blockchainFee">₦0.00</span>
+                                    </div>
+                                    <div class="fee-item">
+                                        <span>Total Deducted:</span>
+                                        <span id="totalDeducted">₦0.00</span>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                        <input type="checkbox" id="useSmartContract" checked>
+                                        <span>Use Smart Contract for enhanced security</span>
+                                    </label>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 16px;">
+                                    <i class="fas fa-paper-plane"></i> Send Money Securely
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <div class="activity-feed">
+                            <div class="activity-header">
+                                <i class="fas fa-history"></i>
+                                <h3>Recent Transfers</h3>
+                            </div>
+                            <div class="activity-list" id="recentTransfers">
+                                <div class="activity-item" style="text-align: center; padding: 30px;">
+                                    <div class="activity-content">
+                                        <p style="color: var(--text-muted);">No recent transfers</p>
+                                        <p class="text-muted">Your transfer history will appear here</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="copyright">
+                <p>&copy; 2025 Creda Chain. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PIN Modal -->
+    <div class="pin-modal" id="pinModal">
+        <div class="pin-container">
+            <div class="pin-header">
+                <h3 id="pinTitle">Create Your Transaction PIN</h3>
+                <p id="pinDescription">Enter a 4-digit PIN to secure your transactions</p>
+            </div>
+            <div class="pin-inputs">
+                <input type="password" maxlength="1" class="pin-input" id="pin1" autocomplete="off">
+                <input type="password" maxlength="1" class="pin-input" id="pin2" autocomplete="off">
+                <input type="password" maxlength="1" class="pin-input" id="pin3" autocomplete="off">
+                <input type="password" maxlength="1" class="pin-input" id="pin4" autocomplete="off">
+            </div>
+            <div class="pin-error" id="pinError">
+                PINs do not match. Please try again.
+            </div>
+            <div class="pin-actions">
+                <button class="btn btn-outline" id="cancelPin">Cancel</button>
+                <button class="btn btn-primary" id="confirmPin">Confirm PIN</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="success-container">
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h3 style="margin-bottom: 10px; background: linear-gradient(135deg, var(--success), #059669); -webkit-background-clip: text; background-clip: text; color: transparent;">Transfer Successful!</h3>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">Your money has been sent securely</p>
+            
+            <div class="success-details">
+                <div class="success-item">
+                    <span>Amount:</span>
+                    <span id="successAmount">₦0.00</span>
+                </div>
+                <div class="success-item">
+                    <span>Recipient:</span>
+                    <span id="successRecipient">-</span>
+                </div>
+                <div class="success-item">
+                    <span>Transaction Hash:</span>
+                    <span id="successHash">-</span>
+                </div>
+                <div class="success-item">
+                    <span>Block Confirmed:</span>
+                    <span id="successBlock">-</span>
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" id="closeSuccess" style="width: 100%;">Done</button>
+        </div>
+    </div>
+
+    <script>
+        // Transfer state management
+        let userPin = null;
+        let dailyLimit = 5000000;
+        let dailyUsed = 0;
+        let singleTransferLimit = 2000000;
+        let currentTransferData = null;
+
+        async function fetchTransferData() {
+            try {
+                // Set initial balance to 0.00
+                const userBalance = 0.00;
+                document.getElementById('balanceAmount').innerHTML = `₦${userBalance.toLocaleString()}`;
+                document.getElementById('userBalance').textContent = `Balance: ₦${userBalance.toLocaleString()}`;
+                
+                // Clear recent transfers
+                document.getElementById('recentTransfers').innerHTML = `
+                    <div class="activity-item" style="text-align: center; padding: 30px;">
+                        <div class="activity-content">
+                            <p style="color: var(--text-muted);">No recent transfers</p>
+                            <p class="text-muted">Your transfer history will appear here</p>
+                        </div>
+                    </div>
+                `;
+                
+            } catch (error) {
+                console.error('Error fetching transfer data:', error);
+                // Fallback data
+                document.getElementById('balanceAmount').innerHTML = '₦0.00';
+                document.getElementById('userBalance').textContent = 'Balance: ₦0.00';
+            }
+        }
+
+        function showTransferForm(type) {
+            // Hide all forms
+            document.querySelectorAll('.transfer-form').forEach(form => {
+                form.style.display = 'none';
+            });
+            
+            // Show selected form
+            document.getElementById(type + 'Form').style.display = 'block';
+        }
+
+        function fillRecipient(type) {
+            document.querySelectorAll('.transfer-option').forEach(opt => opt.classList.remove('active'));
+            document.querySelector(`.transfer-option[data-type="${type}"]`).classList.add('active');
+            showTransferForm(type);
+        }
+
+        function verifyAccount() {
+            const accountNumber = document.getElementById('accountNumber').value;
+            const bank = document.getElementById('bankName').value;
+            
+            if (!accountNumber || !bank) {
+                showError('Please enter account number and select bank.');
+                return;
+            }
+            
+            if (accountNumber.length !== 10) {
+                showError('Please enter a valid 10-digit account number.');
+                return;
+            }
+            
+            // Simulate account verification
+            document.getElementById('accountNameGroup').style.display = 'block';
+            document.getElementById('accountName').textContent = 'John Adebayo';
+            
+            setTimeout(() => {
+                showSuccess('Account verified successfully!');
+            }, 1000);
+        }
+
+        function findCredaUser() {
+            const credaId = document.getElementById('credaId').value;
+            
+            if (!credaId) {
+                showError('Please enter Creda ID, email or phone number.');
+                return;
+            }
+            
+            // Simulate user search
+            setTimeout(() => {
+                showSuccess('User found: Sarah Smith (sarah@email.com)');
+            }, 1000);
+        }
+
+        function selectBeneficiary(name, email) {
+            document.getElementById('credaId').value = email;
+            showSuccess(`Selected beneficiary: ${name}`);
+        }
+
+        function calculateFees() {
+            const amount = parseFloat(document.getElementById('amount').value) || 0;
+            const transferType = document.querySelector('.transfer-option.active').getAttribute('data-type');
+            
+            let fee = 0;
+            let blockchainFee = 0;
+            
+            if (transferType === 'bank') {
+                // Lower fees for blockchain-based transfers
+                fee = amount <= 500000 ? 100 : 250; 
+                blockchainFee = 50; // Fixed blockchain network fee
+            } else if (transferType === 'creda') {
+                fee = 0; // Free transfers between Creda users
+                blockchainFee = 25; // Lower blockchain fee for internal transfers
+            } else if (transferType === 'international') {
+                fee = amount * 0.01; // 1% for international transfers (lower due to blockchain)
+                blockchainFee = 100; // Higher blockchain fee for cross-border
+            }
+            
+            document.getElementById('summaryAmount').textContent = `₦${amount.toLocaleString()}`;
+            document.getElementById('transferFee').textContent = `₦${fee.toLocaleString()}`;
+            document.getElementById('blockchainFee').textContent = `₦${blockchainFee.toLocaleString()}`;
+            document.getElementById('totalDeducted').textContent = `₦${(amount + fee + blockchainFee).toLocaleString()}`;
+        }
+
+        function validateAmount(amount) {
+            if (amount < 100) {
+                showError('Minimum transfer amount is ₦100');
+                return false;
+            }
+            
+            if (amount > singleTransferLimit) {
+                showError(`Single transfer cannot exceed ₦${singleTransferLimit.toLocaleString()}`);
+                return false;
+            }
+            
+            if (dailyUsed + amount > dailyLimit) {
+                const remaining = dailyLimit - dailyUsed;
+                showError(`Daily transfer limit exceeded. You can still transfer ₦${remaining.toLocaleString()} today.`);
+                return false;
+            }
+            
+            return true;
+        }
+
+        // PIN Management
+        function showPinModal(isFirstTime = false) {
+            const modal = document.getElementById('pinModal');
+            const title = document.getElementById('pinTitle');
+            const description = document.getElementById('pinDescription');
+            
+            if (isFirstTime) {
+                title.textContent = 'Create Your Transaction PIN';
+                description.textContent = 'Enter a 4-digit PIN to secure your transactions';
+            } else {
+                title.textContent = 'Enter Your PIN';
+                description.textContent = 'Enter your 4-digit PIN to authorize this transfer';
+            }
+            
+            // Clear PIN inputs
+            document.querySelectorAll('.pin-input').forEach(input => {
+                input.value = '';
+                input.classList.remove('active');
+            });
+            
+            // Focus first input
+            document.getElementById('pin1').focus();
+            
+            modal.style.display = 'flex';
+        }
+
+        function hidePinModal() {
+            document.getElementById('pinModal').style.display = 'none';
+            document.getElementById('pinError').style.display = 'none';
+        }
+
+        function showSuccessModal(transferData) {
+            document.getElementById('successAmount').textContent = `₦${transferData.amount.toLocaleString()}`;
+            document.getElementById('successRecipient').textContent = transferData.recipient;
+            document.getElementById('successHash').textContent = transferData.hash;
+            document.getElementById('successBlock').textContent = transferData.block;
+            
+            document.getElementById('successModal').style.display = 'flex';
+        }
+
+        function hideSuccessModal() {
+            document.getElementById('successModal').style.display = 'none';
+        }
+
+        function processTransfer(transferData) {
+            // Simulate blockchain transaction
+            setTimeout(() => {
+                const transactionHash = '0x' + Math.random().toString(16).substr(2, 64);
+                const blockNumber = '#' + (Math.floor(Math.random() * 10000) + 100000);
+                
+                transferData.hash = transactionHash;
+                transferData.block = blockNumber;
+                
+                showSuccessModal(transferData);
+                
+                // Update daily used amount
+                dailyUsed += transferData.amount;
+                
+                // Refresh data
+                fetchTransferData();
+            }, 2000);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            fetchTransferData();
+            
+            // Transfer type selection
+            document.querySelectorAll('.transfer-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('.transfer-option').forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                    const type = this.getAttribute('data-type');
+                    showTransferForm(type);
+                    calculateFees();
+                });
+            });
+            
+            // Real-time fee calculation
+            document.getElementById('amount').addEventListener('input', calculateFees);
+            
+            // PIN Input Management
+            const pinInputs = document.querySelectorAll('.pin-input');
+            pinInputs.forEach((input, index) => {
+                input.addEventListener('input', function() {
+                    if (this.value.length === 1) {
+                        this.classList.add('active');
+                        if (index < pinInputs.length - 1) {
+                            pinInputs[index + 1].focus();
+                        }
+                    } else {
+                        this.classList.remove('active');
+                    }
+                });
+                
+                input.addEventListener('keydown', function(e) {
+                    if (e.key === 'Backspace' && this.value.length === 0 && index > 0) {
+                        pinInputs[index - 1].focus();
+                    }
+                });
+            });
+            
+            // PIN Actions
+            document.getElementById('cancelPin').addEventListener('click', hidePinModal);
+            document.getElementById('confirmPin').addEventListener('click', function() {
+                const pin1 = document.getElementById('pin1').value;
+                const pin2 = document.getElementById('pin2').value;
+                const pin3 = document.getElementById('pin3').value;
+                const pin4 = document.getElementById('pin4').value;
+                
+                const enteredPin = pin1 + pin2 + pin3 + pin4;
+                
+                if (enteredPin.length !== 4) {
+                    document.getElementById('pinError').textContent = 'Please enter a complete 4-digit PIN';
+                    document.getElementById('pinError').style.display = 'block';
+                    return;
+                }
+                
+                if (userPin === null) {
+                    // First time setting PIN
+                    userPin = enteredPin;
+                    hidePinModal();
+                    showSuccess('PIN created successfully!');
+                    
+                    // Process the transfer after PIN creation
+                    if (currentTransferData) {
+                        processTransfer(currentTransferData);
+                    }
+                } else {
+                    // Verifying existing PIN
+                    if (enteredPin === userPin) {
+                        hidePinModal();
+                        
+                        // Process the transfer after PIN verification
+                        if (currentTransferData) {
+                            processTransfer(currentTransferData);
+                        }
+                    } else {
+                        document.getElementById('pinError').textContent = 'Incorrect PIN. Please try again.';
+                        document.getElementById('pinError').style.display = 'block';
+                        
+                        // Clear PIN inputs
+                        document.querySelectorAll('.pin-input').forEach(input => {
+                            input.value = '';
+                            input.classList.remove('active');
+                        });
+                        document.getElementById('pin1').focus();
+                    }
+                }
+            });
+            
+            // Success Modal
+            document.getElementById('closeSuccess').addEventListener('click', hideSuccessModal);
+            
+            // Form submission
+            document.getElementById('transferForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const transferType = document.querySelector('.transfer-option.active').getAttribute('data-type');
+                const amount = parseFloat(document.getElementById('amount').value);
+                const useSmartContract = document.getElementById('useSmartContract').checked;
+                
+                if (!validateAmount(amount)) {
+                    return;
+                }
+                
+                let recipient = '';
+                if (transferType === 'bank') {
+                    const accountName = document.getElementById('accountName').textContent;
+                    if (accountName === '-') {
+                        showError('Please verify the account number first.');
+                        return;
+                    }
+                    recipient = accountName;
+                } else if (transferType === 'creda') {
+                    const credaId = document.getElementById('credaId').value;
+                    if (!credaId) {
+                        showError('Please enter a Creda user ID.');
+                        return;
+                    }
+                    recipient = credaId;
+                }
+                
+                const description = document.getElementById('description').value || 'Money transfer';
+                const fee = parseFloat(document.getElementById('transferFee').textContent.replace('₦', '').replace(',', ''));
+                const blockchainFee = parseFloat(document.getElementById('blockchainFee').textContent.replace('₦', '').replace(',', ''));
+                const total = amount + fee + blockchainFee;
+                
+                // Store transfer data
+                currentTransferData = {
+                    amount: amount,
+                    recipient: recipient,
+                    description: description,
+                    fee: fee,
+                    blockchainFee: blockchainFee,
+                    total: total,
+                    useSmartContract: useSmartContract
+                };
+                
+                // Show PIN modal
+                if (userPin === null) {
+                    showPinModal(true); // First time - create PIN
+                } else {
+                    showPinModal(false); // Existing user - enter PIN
+                }
+            });
+        });
+
+        function showError(message) {
+            // Create error toast
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: var(--danger);
+                color: white;
+                padding: 15px 20px;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                z-index: 1000;
+                max-width: 300px;
+                animation: slideIn 0.3s ease;
+            `;
+            toast.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 5000);
+        }
+
+        function showSuccess(message) {
+            // Create success toast
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: var(--success);
+                color: white;
+                padding: 15px 20px;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                z-index: 1000;
+                max-width: 300px;
+                animation: slideIn 0.3s ease;
+            `;
+            toast.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-check-circle"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

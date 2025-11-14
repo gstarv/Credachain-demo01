@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USDT to Naira - Creda Chain</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-dark: #1e40af;
+            --primary-light: #3b82f6;
+            --secondary: #f8fafc;
+            --accent: #60a5fa;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --text-light: #f8fafc;
+            --border: #e2e8f0;
+            --card-bg: #ffffff;
+            --body-bg: #f1f5f9;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --gradient: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--body-bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 15px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: white;
+            border-radius: 8px;
+            margin-right: 10px;
+            position: relative;
+        }
+
+        .logo-icon:after {
+            content: "C";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+
+        nav a:hover, nav a.active {
+            color: white;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .text-muted {
+            color: var(--text-muted);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 0.9rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 0.85rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-lg {
+            padding: 14px 24px;
+            font-size: 1rem;
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            padding: 30px 0;
+        }
+
+        .dashboard-container {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .dashboard-header {
+            padding: 25px 30px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--gradient);
+            color: white;
+        }
+
+        .dashboard-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .dashboard-header p {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .dashboard-nav {
+            display: flex;
+            gap: 15px;
+        }
+
+        .dashboard-nav a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .dashboard-nav a:hover, .dashboard-nav a.active {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+        }
+
+        .dashboard-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 0;
+        }
+
+        .wallet-panel {
+            padding: 25px;
+            background: var(--primary);
+            color: white;
+            height: 100%;
+        }
+
+        .wallet-balance {
+            margin-bottom: 25px;
+        }
+
+        .wallet-balance p {
+            margin-bottom: 5px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .balance-amount {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #ffffff 0%, #dbeafe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .exchange-rate {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-top: 25px;
+        }
+
+        .exchange-rate h4 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .rate-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .rate-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .main-panel {
+            padding: 30px;
+        }
+
+        /* Conversion Box Styles */
+        .conversion-box {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .conversion-box h3 {
+            margin-bottom: 20px;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .swap-button {
+            background: var(--gradient);
+            border: none;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px auto;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .swap-button:hover {
+            transform: rotate(180deg) scale(1.05);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .currency-input {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: var(--radius);
+            background: #f8fafc;
+            border: 1px solid var(--border);
+        }
+
+        .currency-flag {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .usdt-flag { 
+            background: linear-gradient(135deg, #26a17b 0%, #2ecc71 100%);
+            color: white; 
+        }
+        
+        .ngn-flag { 
+            background: linear-gradient(135deg, #008751 0%, #00a86b 100%);
+            color: white; 
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            background: white;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .rate-info {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin: 25px 0;
+        }
+
+        .activity-feed {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .activity-feed h3 {
+            margin-bottom: 20px;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .conversion-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .conversion-item:hover {
+            background: #f8fafc;
+        }
+
+        .conversion-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary);
+            color: white;
+        }
+
+        .status-success {
+            color: var(--success);
+            font-weight: 600;
+            background: rgba(16, 185, 129, 0.1);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin: 20px 0;
+            border: 1px solid var(--border);
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+
+        .empty-state p {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer Styles */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        .copyright p {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* Loading Animation */
+        .loading {
+            position: relative;
+            color: transparent !important;
+        }
+
+        .loading:after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border);
+            border-top: 2px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .dashboard-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .wallet-panel {
+                order: 2;
+            }
+            
+            .main-panel {
+                order: 1;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .dashboard-nav {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .currency-input {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .currency-flag {
+                align-self: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon"></div>
+                    <span>Creda Chain</span>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="convert.html" class="active">Convert</a></li>
+                        <li><a href="transfer.html">Transfer</a></li>
+                        <li><a href="transactions.html">Transactions</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <span class="text-muted" id="userBalance">Balance: ₦0.00</span>
+                    <a href="dashboard.html" class="btn btn-outline btn-sm">Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="dashboard">
+        <div class="container">
+            <div class="dashboard-container">
+                <div class="dashboard-header">
+                    <div>
+                        <h2 class="gradient-text">USDT to Naira Conversion</h2>
+                        <p class="text-muted">Convert between USDT and Naira at best market rates</p>
+                    </div>
+                    <div class="dashboard-nav">
+                        <a href="convert.html" class="active">Convert</a>
+                        <a href="transfer.html">Transfer</a>
+                        <a href="airtime.html">Airtime</a>
+                        <a href="data.html">Data</a>
+                    </div>
+                </div>
+                
+                <div class="dashboard-content">
+                    <div class="wallet-panel">
+                        <div class="wallet-balance">
+                            <p class="text-muted">USDT Balance</p>
+                            <div class="balance-amount gradient-text" id="usdtBalance">0.0000 USDT</div>
+                            <p class="text-muted" id="usdtValue">≈ ₦0.00</p>
+                        </div>
+                        
+                        <div class="wallet-balance" style="margin-top: 30px;">
+                            <p class="text-muted">Naira Balance</p>
+                            <div class="balance-amount gradient-text" id="nairaBalance">₦0.00</div>
+                        </div>
+                        
+                        <div class="exchange-rate">
+                            <h4>Live Rates</h4>
+                            <div class="rate-item">
+                                <span>Buy Rate:</span>
+                                <span id="buyRate" class="loading">Loading...</span>
+                            </div>
+                            <div class="rate-item">
+                                <span>Sell Rate:</span>
+                                <span id="sellRate" class="loading">Loading...</span>
+                            </div>
+                            <div class="rate-item">
+                                <span>Spread:</span>
+                                <span id="spread" class="loading">0.0%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="main-panel">
+                        <div class="conversion-box">
+                            <h3>Currency Converter</h3>
+                            
+                            <div class="currency-input">
+                                <div class="currency-flag usdt-flag">$</div>
+                                <div style="flex: 1;">
+                                    <label class="form-label">You Send</label>
+                                    <input type="number" class="form-control" id="sendAmount" placeholder="0.00" value="100">
+                                    <small class="text-muted">USDT</small>
+                                </div>
+                            </div>
+                            
+                            <button class="swap-button" id="swapCurrencies">
+                                <i class="fas fa-exchange-alt"></i>
+                            </button>
+                            
+                            <div class="currency-input">
+                                <div class="currency-flag ngn-flag">₦</div>
+                                <div style="flex: 1;">
+                                    <label class="form-label">You Receive</label>
+                                    <input type="number" class="form-control" id="receiveAmount" placeholder="0.00" readonly>
+                                    <small class="text-muted">NGN</small>
+                                </div>
+                            </div>
+                            
+                            <div class="rate-info">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <span>Exchange Rate:</span>
+                                    <strong id="exchangeRate">1 USDT = ₦0.00</strong>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 5px;">
+                                    <span>Fee:</span>
+                                    <strong id="conversionFee">₦0.00</strong>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="recipientBank">Recipient Bank Account</label>
+                                <select class="form-control" id="recipientBank">
+                                    <option value="">Select Bank Account</option>
+                                    <option value="access">Access Bank - ****1234</option>
+                                    <option value="zenith">Zenith Bank - ****5678</option>
+                                    <option value="uba">UBA - ****9012</option>
+                                    <option value="firstbank">First Bank - ****3456</option>
+                                </select>
+                            </div>
+                            
+                            <button class="btn btn-primary btn-lg" style="width: 100%; margin-top: 20px;" id="convertButton">
+                                <i class="fas fa-exchange-alt"></i> Convert Now
+                            </button>
+                        </div>
+                        
+                        <div class="activity-feed">
+                            <h3>Conversion History</h3>
+                            <div class="empty-state">
+                                <div class="empty-state-icon">
+                                    <i class="fas fa-exchange-alt"></i>
+                                </div>
+                                <h3>No Conversion History</h3>
+                                <p>Your conversion history will appear here once you start converting between USDT and Naira.</p>
+                                <div class="hero-buttons">
+                                    <a href="#" class="btn btn-primary" onclick="document.getElementById('sendAmount').focus()">Make Your First Conversion</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="copyright">
+                <p>&copy; 2025 Creda Chain. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentDirection = 'usdt_to_ngn'; // or 'ngn_to_usdt'
+        let currentRate = 0;
+
+        async function fetchConversionData() {
+            try {
+                // Fetch real USDT to NGN rate from Binance API (using proxy to avoid CORS)
+                const response = await fetch('https://api.binance.com/api/v3/ticker/price?symbol=USDTNGN');
+                const data = await response.json();
+                currentRate = parseFloat(data.price);
+                
+                // Calculate buy/sell rates with spread
+                const buyRate = currentRate * 0.995; // 0.5% spread
+                const sellRate = currentRate * 1.005; // 0.5% spread
+                const spread = ((sellRate - buyRate) / currentRate * 100).toFixed(2);
+                
+                // Update rates display
+                document.getElementById('buyRate').textContent = `₦${buyRate.toFixed(2)}`;
+                document.getElementById('sellRate').textContent = `₦${sellRate.toFixed(2)}`;
+                document.getElementById('spread').textContent = `${spread}%`;
+                
+                // Set all balances to zero - ready for database integration
+                document.getElementById('usdtBalance').textContent = '0.0000 USDT';
+                document.getElementById('usdtValue').textContent = '≈ ₦0.00';
+                document.getElementById('nairaBalance').textContent = '₦0.00';
+                document.getElementById('userBalance').textContent = 'Balance: ₦0.00';
+                
+                // Update conversion
+                updateConversion();
+                
+                document.querySelectorAll('.loading').forEach(el => {
+                    el.classList.remove('loading');
+                });
+                
+            } catch (error) {
+                console.error('Error fetching conversion data:', error);
+                // Fallback data with zero balances
+                currentRate = 780;
+                document.getElementById('buyRate').textContent = '₦776.10';
+                document.getElementById('sellRate').textContent = '₦783.90';
+                document.getElementById('spread').textContent = '1.0%';
+                
+                // Set all balances to zero
+                document.getElementById('usdtBalance').textContent = '0.0000 USDT';
+                document.getElementById('usdtValue').textContent = '≈ ₦0.00';
+                document.getElementById('nairaBalance').textContent = '₦0.00';
+                document.getElementById('userBalance').textContent = 'Balance: ₦0.00';
+                
+                updateConversion();
+                
+                document.querySelectorAll('.loading').forEach(el => {
+                    el.classList.remove('loading');
+                });
+            }
+        }
+
+        function updateConversion() {
+            const sendAmount = parseFloat(document.getElementById('sendAmount').value) || 0;
+            let receiveAmount, fee, rate;
+            
+            if (currentDirection === 'usdt_to_ngn') {
+                rate = currentRate * 0.995; // Apply 0.5% fee
+                receiveAmount = sendAmount * rate;
+                fee = sendAmount * currentRate * 0.005; // 0.5% fee
+                document.getElementById('exchangeRate').textContent = `1 USDT = ₦${rate.toFixed(2)}`;
+            } else {
+                rate = 1 / (currentRate * 1.005); // Apply 0.5% fee
+                receiveAmount = sendAmount * rate;
+                fee = sendAmount * 0.005; // 0.5% fee in USDT
+                document.getElementById('exchangeRate').textContent = `₦1 = ${rate.toFixed(6)} USDT`;
+            }
+            
+            document.getElementById('receiveAmount').value = receiveAmount.toFixed(2);
+            document.getElementById('conversionFee').textContent = currentDirection === 'usdt_to_ngn' ? `₦${fee.toFixed(2)}` : `${fee.toFixed(4)} USDT`;
+        }
+
+        function swapCurrencies() {
+            currentDirection = currentDirection === 'usdt_to_ngn' ? 'ngn_to_usdt' : 'usdt_to_ngn';
+            
+            const sendLabel = document.querySelector('.currency-input:first-child .form-label');
+            const receiveLabel = document.querySelector('.currency-input:last-child .form-label');
+            const sendCurrency = document.querySelector('.currency-input:first-child small');
+            const receiveCurrency = document.querySelector('.currency-input:last-child small');
+            
+            if (currentDirection === 'usdt_to_ngn') {
+                sendLabel.textContent = 'You Send';
+                receiveLabel.textContent = 'You Receive';
+                sendCurrency.textContent = 'USDT';
+                receiveCurrency.textContent = 'NGN';
+                document.getElementById('sendAmount').placeholder = '0.00';
+            } else {
+                sendLabel.textContent = 'You Send';
+                receiveLabel.textContent = 'You Receive';
+                sendCurrency.textContent = 'NGN';
+                receiveCurrency.textContent = 'USDT';
+                document.getElementById('sendAmount').placeholder = '0.00';
+            }
+            
+            // Swap values
+            const sendValue = document.getElementById('sendAmount').value;
+            const receiveValue = document.getElementById('receiveAmount').value;
+            document.getElementById('sendAmount').value = receiveValue;
+            
+            updateConversion();
+        }
+
+        // Function to update balances from database (placeholder for your integration)
+        async function updateBalancesFromDatabase() {
+            // This is where you would integrate with your backend API
+            // Example implementation:
+            /*
+            try {
+                const response = await fetch('/api/user/balances');
+                const data = await response.json();
+                
+                document.getElementById('usdtBalance').textContent = `${data.usdtBalance} USDT`;
+                document.getElementById('usdtValue').textContent = `≈ ₦${(data.usdtBalance * currentRate).toFixed(2)}`;
+                document.getElementById('nairaBalance').textContent = `₦${data.nairaBalance.toLocaleString()}`;
+                document.getElementById('userBalance').textContent = `Balance: ₦${data.nairaBalance.toLocaleString()}`;
+                
+            } catch (error) {
+                console.error('Error fetching balances from database:', error);
+            }
+            */
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            fetchConversionData();
+            
+            // Update conversion rates every 30 seconds
+            setInterval(fetchConversionData, 30000);
+            
+            // Update balances from database every 10 seconds
+            setInterval(updateBalancesFromDatabase, 10000);
+            
+            // Swap currencies
+            document.getElementById('swapCurrencies').addEventListener('click', swapCurrencies);
+            
+            // Real-time conversion update
+            document.getElementById('sendAmount').addEventListener('input', updateConversion);
+            
+            // Convert button
+            document.getElementById('convertButton').addEventListener('click', function() {
+                const sendAmount = parseFloat(document.getElementById('sendAmount').value);
+                const receiveAmount = parseFloat(document.getElementById('receiveAmount').value);
+                const bank = document.getElementById('recipientBank').value;
+                
+                if (!sendAmount || sendAmount <= 0) {
+                    alert('Please enter a valid amount to convert.');
+                    return;
+                }
+                
+                if (!bank && currentDirection === 'usdt_to_ngn') {
+                    alert('Please select a recipient bank account for Naira transfer.');
+                    return;
+                }
+                
+                const confirmationMessage = currentDirection === 'usdt_to_ngn' 
+                    ? `Convert ${sendAmount} USDT to ₦${receiveAmount.toLocaleString()}?`
+                    : `Convert ₦${sendAmount} to ${receiveAmount} USDT?`;
+                
+                if (confirm(confirmationMessage)) {
+                    // Simulate API call
+                    setTimeout(() => {
+                        alert(`✅ Conversion successful! Your funds have been converted.`);
+                        document.getElementById('sendAmount').value = '';
+                        document.getElementById('recipientBank').value = '';
+                        fetchConversionData(); // Refresh data
+                    }, 2000);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Utility Payment Checkout - Creda Chain</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --royal-blue: #4169E1;
+            --royal-blue-dark: #1E3A8A;
+            --royal-blue-light: #6495ED;
+            --royal-blue-bright: #1E40AF;
+            --royal-blue-accent: #3B82F6;
+            --text-light: #F8FAFC;
+            --text-muted: #CBD5E1;
+            --success: #10B981;
+            --danger: #EF4444;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 50%, #1E40AF 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--royal-blue), var(--royal-blue-light));
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 4px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--text-light);
+            background: rgba(65, 105, 225, 0.2);
+        }
+
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--royal-blue);
+            color: var(--royal-blue);
+        }
+
+        .btn-outline:hover {
+            background: rgba(65, 105, 225, 0.1);
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 0.85rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--royal-blue), var(--royal-blue-light));
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .checkout {
+            padding: 120px 0 50px;
+        }
+
+        .checkout-container {
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .checkout-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, var(--royal-blue), var(--royal-blue-light));
+        }
+
+        .checkout-header {
+            padding: 25px 30px;
+            background: rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .checkout-title h2 {
+            background: linear-gradient(135deg, var(--royal-blue), var(--royal-blue-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .checkout-title p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .checkout-content {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .payment-form {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .form-header i {
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--royal-blue), var(--royal-blue-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .form-header h3 {
+            color: var(--text-light);
+            font-size: 1.4rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            color: var(--text-light);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--royal-blue);
+            box-shadow: 0 0 0 3px rgba(65, 105, 225, 0.2);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .meter-types {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .meter-type {
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        
+        .meter-type:hover, .meter-type.active {
+            border-color: var(--royal-blue);
+            background: rgba(65, 105, 225, 0.15);
+        }
+        
+        .amount-suggestions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .amount-suggestion {
+            padding: 12px 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+        
+        .amount-suggestion:hover, .amount-suggestion.active {
+            border-color: var(--royal-blue);
+            background: rgba(65, 105, 225, 0.15);
+        }
+
+        .order-summary {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .summary-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .summary-header i {
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, var(--royal-blue), var(--royal-blue-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .summary-header h3 {
+            color: var(--text-light);
+            font-size: 1.2rem;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            font-weight: 700;
+            font-size: 1.2rem;
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+            margin-top: 10px;
+        }
+
+        .utility-icon-large {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--royal-blue), var(--royal-blue-light));
+            color: white;
+        }
+
+        footer {
+            background: rgba(30, 41, 59, 0.95);
+            padding: 20px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .copyright p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Animation for toast notifications */
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .checkout-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .checkout-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .checkout-content {
+                padding: 20px;
+            }
+            
+            .meter-types {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon"></div>
+                    <span>Creda Chain</span>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="airtime.html">Airtime</a></li>
+                        <li><a href="data.html">Data</a></li>
+                        <li><a href="utilities.html" class="active">Utilities</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <span class="text-muted" id="userBalance">Balance: ₦0.00</span>
+                    <a href="dashboard.html" class="btn btn-outline btn-sm">Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="checkout">
+        <div class="container">
+            <div class="checkout-container">
+                <div class="checkout-header">
+                    <div class="checkout-title">
+                        <h2 id="utilityTitle">Utility Payment</h2>
+                        <p id="utilityDescription">Complete your payment</p>
+                    </div>
+                    <a href="utilities.html" class="btn btn-outline btn-sm">
+                        <i class="fas fa-arrow-left"></i> Back to Utilities
+                    </a>
+                </div>
+                
+                <div class="checkout-content">
+                    <div class="payment-form">
+                        <div class="form-header">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                            <h3>Payment Details</h3>
+                        </div>
+                        <form id="checkoutForm">
+                            <div id="electricityForm" class="utility-form">
+                                <div class="form-group">
+                                    <label class="form-label" for="disco">Electricity Company</label>
+                                    <select class="form-control" id="disco" required>
+                                        <option value="">Select Disco</option>
+                                        <option value="ikedc">IKEDC - Ikeja Electric</option>
+                                        <option value="ekedc">EKEDC - Eko Electric</option>
+                                        <option value="phed">PHED - Port Harcourt Electric</option>
+                                        <option value="ibedc">IBEDC - Ibadan Electric</option>
+                                        <option value="kedco">KEDCO - Kano Electric</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label" for="meterNumber">Meter Number</label>
+                                    <input type="text" class="form-control" id="meterNumber" placeholder="Enter meter number" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Meter Type</label>
+                                    <div class="meter-types">
+                                        <div class="meter-type active" data-type="prepaid">Prepaid</div>
+                                        <div class="meter-type" data-type="postpaid">Postpaid</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label" for="amount">Amount (₦)</label>
+                                    <div class="amount-suggestions">
+                                        <div class="amount-suggestion" data-amount="1000">₦1,000</div>
+                                        <div class="amount-suggestion" data-amount="2000">₦2,000</div>
+                                        <div class="amount-suggestion" data-amount="5000">₦5,000</div>
+                                        <div class="amount-suggestion" data-amount="10000">₦10,000</div>
+                                    </div>
+                                    <input type="number" class="form-control" id="amount" placeholder="Enter amount" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label" for="phoneNumber">Phone Number</label>
+                                    <input type="tel" class="form-control" id="phoneNumber" placeholder="0800 000 0000" required>
+                                </div>
+                            </div>
+                            
+                            <div id="cableForm" class="utility-form" style="display: none;">
+                                <div class="form-group">
+                                    <label class="form-label" for="cableProvider">Cable Provider</label>
+                                    <select class="form-control" id="cableProvider" required>
+                                        <option value="">Select Provider</option>
+                                        <option value="dstv">DSTV</option>
+                                        <option value="gotv">GOTV</option>
+                                        <option value="startimes">StarTimes</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label" for="smartcard">Smartcard Number</label>
+                                    <input type="text" class="form-control" id="smartcard" placeholder="Enter smartcard number" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label" for="cablePackage">Select Package</label>
+                                    <select class="form-control" id="cablePackage" required>
+                                        <option value="">Select Package</option>
+                                        <option value="premium">DSTV Premium - ₦24,500</option>
+                                        <option value="compact">DSTV Compact - ₦10,500</option>
+                                        <option value="confam">GOTV Confam - ₦3,600</option>
+                                        <option value="max">GOTV Max - ₦5,200</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="paymentMethod">Payment Method</label>
+                                <select class="form-control" id="paymentMethod">
+                                    <option value="wallet">Wallet Balance</option>
+                                    <option value="card">Debit Card</option>
+                                    <option value="bank">Bank Transfer</option>
+                                    <option value="usdt">USDT</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 16px;">
+                                <i class="fas fa-lock"></i> Complete Payment
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <div class="order-summary">
+                        <div class="summary-header">
+                            <i class="fas fa-receipt"></i>
+                            <h3>Order Summary</h3>
+                        </div>
+                        
+                        <div style="text-align: center; margin-bottom: 25px;">
+                            <div class="utility-icon-large" id="summaryIcon">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <h3 id="summaryTitle">Electricity Bill</h3>
+                            <p class="text-muted" id="summaryDescription">Pay your electricity bill</p>
+                        </div>
+                        
+                        <div class="summary-item">
+                            <span>Utility Type:</span>
+                            <span id="summaryType">Electricity</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Provider:</span>
+                            <span id="summaryProvider">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Account Number:</span>
+                            <span id="summaryAccount">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Amount:</span>
+                            <span id="summaryAmount">₦0.00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Service Fee:</span>
+                            <span>₦0.00</span>
+                        </div>
+                        
+                        <div class="summary-total">
+                            <span>Total:</span>
+                            <span id="summaryTotal">₦0.00</span>
+                        </div>
+                        
+                        <div style="margin-top: 20px; padding: 15px; background: rgba(16, 185, 129, 0.1); border-radius: 10px; border: 1px solid rgba(16, 185, 129, 0.3);">
+                            <p style="color: var(--success); font-size: 0.9rem; margin: 0;">
+                                <i class="fas fa-shield-alt"></i> Your payment is secure and encrypted
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="copyright">
+                <p>&copy; 2025 Creda Chain. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Utility type configurations
+        const utilityConfigs = {
+            'electricity': {
+                title: 'Electricity Bill Payment',
+                description: 'Pay your electricity bill',
+                icon: 'fas fa-bolt',
+                formId: 'electricityForm'
+            },
+            'water': {
+                title: 'Water Bill Payment',
+                description: 'Pay your water utility bill',
+                icon: 'fas fa-tint',
+                formId: 'waterForm'
+            },
+            'cable': {
+                title: 'TV Subscription',
+                description: 'Renew your TV subscription',
+                icon: 'fas fa-tv',
+                formId: 'cableForm'
+            },
+            'internet': {
+                title: 'Internet Bill Payment',
+                description: 'Pay your internet service bill',
+                icon: 'fas fa-wifi',
+                formId: 'internetForm'
+            }
+        };
+
+        // Get utility type from URL parameter
+        function getUtilityType() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('type') || 'electricity';
+        }
+
+        // Initialize page based on utility type
+        function initializePage() {
+            const utilityType = getUtilityType();
+            const config = utilityConfigs[utilityType] || utilityConfigs['electricity'];
+            
+            // Update page title and descriptions
+            document.getElementById('utilityTitle').textContent = config.title;
+            document.getElementById('utilityDescription').textContent = config.description;
+            document.getElementById('summaryTitle').textContent = config.title;
+            document.getElementById('summaryDescription').textContent = config.description;
+            document.getElementById('summaryType').textContent = utilityType.charAt(0).toUpperCase() + utilityType.slice(1);
+            
+            // Update icon
+            document.getElementById('summaryIcon').innerHTML = `<i class="${config.icon}"></i>`;
+            
+            // Show appropriate form
+            document.querySelectorAll('.utility-form').forEach(form => {
+                form.style.display = 'none';
+            });
+            if (document.getElementById(config.formId)) {
+                document.getElementById(config.formId).style.display = 'block';
+            }
+        }
+
+        // Update order summary
+        function updateOrderSummary() {
+            const utilityType = getUtilityType();
+            const amount = document.getElementById('amount').value || '0';
+            
+            document.getElementById('summaryAmount').textContent = `₦${parseInt(amount).toLocaleString()}`;
+            document.getElementById('summaryTotal').textContent = `₦${parseInt(amount).toLocaleString()}`;
+            
+            if (utilityType === 'electricity') {
+                const disco = document.getElementById('disco').value;
+                const meter = document.getElementById('meterNumber').value;
+                document.getElementById('summaryProvider').textContent = disco ? disco.toUpperCase() : '-';
+                document.getElementById('summaryAccount').textContent = meter || '-';
+            } else if (utilityType === 'cable') {
+                const provider = document.getElementById('cableProvider').value;
+                const smartcard = document.getElementById('smartcard').value;
+                document.getElementById('summaryProvider').textContent = provider ? provider.toUpperCase() : '-';
+                document.getElementById('summaryAccount').textContent = smartcard || '-';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initializePage();
+            
+            // Set initial balance
+            document.getElementById('userBalance').textContent = 'Balance: ₦0.00';
+            
+            // Meter type selection
+            document.querySelectorAll('.meter-type').forEach(type => {
+                type.addEventListener('click', function() {
+                    document.querySelectorAll('.meter-type').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Amount suggestions
+            document.querySelectorAll('.amount-suggestion').forEach(suggestion => {
+                suggestion.addEventListener('click', function() {
+                    document.querySelectorAll('.amount-suggestion').forEach(s => s.classList.remove('active'));
+                    this.classList.add('active');
+                    document.getElementById('amount').value = this.getAttribute('data-amount');
+                    updateOrderSummary();
+                });
+            });
+            
+            // Cable package selection
+            document.getElementById('cablePackage').addEventListener('change', function() {
+                const priceMap = {
+                    'premium': 24500,
+                    'compact': 10500,
+                    'confam': 3600,
+                    'max': 5200
+                };
+                const price = priceMap[this.value];
+                if (price) {
+                    document.getElementById('amount').value = price;
+                    updateOrderSummary();
+                }
+            });
+            
+            // Form inputs update order summary
+            document.querySelectorAll('#disco, #meterNumber, #cableProvider, #smartcard, #amount').forEach(input => {
+                input.addEventListener('input', updateOrderSummary);
+            });
+            
+            document.getElementById('disco').addEventListener('change', updateOrderSummary);
+            document.getElementById('cableProvider').addEventListener('change', updateOrderSummary);
+            
+            // Form submission
+            document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const utilityType = getUtilityType();
+                
+                let details = '';
+                if (utilityType === 'electricity') {
+                    const disco = document.getElementById('disco').value;
+                    const meter = document.getElementById('meterNumber').value;
+                    const amount = document.getElementById('amount').value;
+                    if (!disco || !meter || !amount) {
+                        showError('Please fill in all required fields for electricity bill.');
+                        return;
+                    }
+                    details = `${disco.toUpperCase()} - Meter: ${meter}`;
+                } else if (utilityType === 'cable') {
+                    const provider = document.getElementById('cableProvider').value;
+                    const package = document.getElementById('cablePackage').value;
+                    const amount = document.getElementById('amount').value;
+                    if (!provider || !package || !amount) {
+                        showError('Please fill in all required fields for cable subscription.');
+                        return;
+                    }
+                    details = `${provider.toUpperCase()} - ${package}`;
+                }
+                
+                const amount = document.getElementById('amount').value;
+                
+                if (confirm(`Confirm ${utilityType} bill payment of ₦${amount} for ${details}?`)) {
+                    // Simulate API call
+                    const submitButton = this.querySelector('button[type="submit"]');
+                    const originalText = submitButton.innerHTML;
+                    submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+                    submitButton.disabled = true;
+                    
+                    setTimeout(() => {
+                        submitButton.innerHTML = originalText;
+                        submitButton.disabled = false;
+                        showSuccess(`✅ Payment successful! Your ${utilityType} bill has been paid.`);
+                        // Redirect back to utilities page after successful payment
+                        setTimeout(() => {
+                            window.location.href = 'utilities.html';
+                        }, 2000);
+                    }, 2000);
+                }
+            });
+        });
+
+        function showError(message) {
+            // Create error toast
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: var(--danger);
+                color: white;
+                padding: 15px 20px;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                z-index: 1000;
+                max-width: 300px;
+                animation: slideIn 0.3s ease;
+            `;
+            toast.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 5000);
+        }
+
+        function showSuccess(message) {
+            // Create success toast
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: var(--success);
+                color: white;
+                padding: 15px 20px;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                z-index: 1000;
+                max-width: 300px;
+                animation: slideIn 0.3s ease;
+            `;
+            toast.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-check-circle"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

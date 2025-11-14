@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Recharge - Creda Chain</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --royal-blue: #4169E1;
+            --royal-blue-dark: #1E3A8A;
+            --royal-blue-light: #6495ED;
+            --royal-blue-bright: #1E40AF;
+            --royal-blue-accent: #3B82F6;
+            --text-light: #F8FAFC;
+            --text-muted: #CBD5E1;
+            --success: #10B981;
+            --danger: #EF4444;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 50%, #1E40AF 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--royal-blue), var(--royal-blue-light));
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 4px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--text-light);
+            background: rgba(65, 105, 225, 0.2);
+        }
+
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--royal-blue);
+            color: var(--royal-blue);
+        }
+
+        .btn-outline:hover {
+            background: rgba(65, 105, 225, 0.1);
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 0.85rem;
+        }
+
+        .dashboard {
+            padding: 120px 0 50px;
+        }
+
+        .dashboard-container {
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .dashboard-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, var(--royal-blue), var(--royal-blue-light));
+        }
+
+        .dashboard-header {
+            padding: 25px 30px;
+            background: rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .dashboard-title h2 {
+            background: linear-gradient(135deg, var(--royal-blue), var(--royal-blue-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .dashboard-title p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .dashboard-nav {
+            display: flex;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 5px;
+        }
+
+        .dashboard-nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .dashboard-nav a.active {
+            background: linear-gradient(135deg, var(--royal-blue), var(--royal-blue-light));
+            color: white;
+            box-shadow: 0 4px 15px rgba(65, 105, 225, 0.3);
+        }
+
+        .dashboard-content {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+
+        .wallet-panel {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .wallet-balance {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .balance-amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 10px 0;
+            background: linear-gradient(135deg, var(--royal-blue), var(--royal-blue-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .benefits-card {
+            background: linear-gradient(135deg, rgba(65, 105, 225, 0.1), rgba(65, 105, 225, 0.05));
+            border: 1px solid rgba(65, 105, 225, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .benefits-card h4 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: var(--royal-blue-light);
+        }
+
+        .benefits-list {
+            list-style: none;
+        }
+
+        .benefits-list li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .benefits-list li:before {
+            content: '✓';
+            color: var(--royal-blue-light);
+            font-weight: bold;
+        }
+
+        .network-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .network-option {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 20px 15px;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .network-option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .network-option:hover::before {
+            left: 100%;
+        }
+
+        .network-option:hover, .network-option.active {
+            border-color: var(--royal-blue);
+            background: rgba(65, 105, 225, 0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(65, 105, 225, 0.2);
+        }
+
+        .network-icon {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 10px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            position: relative;
+        }
+
+        .network-icon::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, var(--royal-blue), var(--royal-blue-light), var(--royal-blue));
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .network-option.active .network-icon::after {
+            opacity: 1;
+        }
+
+        .mtn { background: #FFCC00; color: #000; }
+        .glo { background: #00CC00; color: #fff; }
+        .airtel { background: #FF0000; color: #fff; }
+        .etisalat { background: #00CCFF; color: #000; }
+
+        .data-plans {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .data-plan {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 20px 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .data-plan::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .data-plan:hover::before {
+            left: 100%;
+        }
+
+        .data-plan:hover, .data-plan.active {
+            border-color: var(--royal-blue);
+            background: rgba(65, 105, 225, 0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(65, 105, 225, 0.2);
+        }
+
+        .plan-amount {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin: 10px 0;
+            background: linear-gradient(135deg, var(--royal-blue), var(--royal-blue-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .plan-duration {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        .plan-price {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+
+        .plan-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--success);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .main-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .payment-form {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .form-header i {
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--royal-blue), var(--royal-blue-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .form-header h3 {
+            color: var(--text-light);
+            font-size: 1.4rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            color: var(--text-light);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--royal-blue);
+            box-shadow: 0 0 0 3px rgba(65, 105, 225, 0.2);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--royal-blue), var(--royal-blue-light));
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .activity-feed {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .activity-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .activity-header i {
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, var(--royal-blue), var(--royal-blue-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .activity-header h3 {
+            color: var(--text-light);
+            font-size: 1.2rem;
+        }
+
+        .activity-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            margin-bottom: 10px;
+        }
+
+        .activity-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .activity-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-content p {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .activity-content .text-muted {
+            font-size: 0.85rem;
+            margin-top: 4px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-success {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+
+        footer {
+            background: rgba(30, 41, 59, 0.95);
+            padding: 20px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .copyright p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Animation for toast notifications */
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .dashboard-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .network-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .data-plans {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .dashboard-nav {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .network-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .data-plans {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .dashboard-content {
+                padding: 20px;
+            }
+            
+            .network-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon"></div>
+                    <span>Creda Chain</span>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="airtime.html">Airtime</a></li>
+                        <li><a href="data.html" class="active">Data</a></li>
+                        <li><a href="utilities.html">Utilities</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <span class="text-muted" id="userBalance">Balance: ₦0.00</span>
+                    <a href="dashboard.html" class="btn btn-outline btn-sm">Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="dashboard">
+        <div class="container">
+            <div class="dashboard-container">
+                <div class="dashboard-header">
+                    <div class="dashboard-title">
+                        <h2>Data Recharge</h2>
+                        <p>Affordable data plans for all networks</p>
+                    </div>
+                    <div class="dashboard-nav">
+                        <a href="airtime.html">Airtime</a>
+                        <a href="data.html" class="active">Data</a>
+                        <a href="utilities.html">Utilities</a>
+                        <a href="transfer.html">Transfer</a>
+                    </div>
+                </div>
+                
+                <div class="dashboard-content">
+                    <div class="wallet-panel">
+                        <div class="wallet-balance">
+                            <p class="text-muted">Available Balance</p>
+                            <div class="balance-amount" id="balanceAmount">₦0.00</div>
+                            <p class="text-muted">Fast • Reliable • Best Rates</p>
+                        </div>
+                        
+                        <div class="benefits-card">
+                            <h4>
+                                <i class="fas fa-gift"></i>
+                                Special Benefits
+                            </h4>
+                            <ul class="benefits-list">
+                                <li>10-20% bonus data on all plans</li>
+                                <li>Instant activation guaranteed</li>
+                                <li>24/7 customer support</li>
+                                <li>Blockchain secured transactions</li>
+                            </ul>
+                        </div>
+
+                        <div class="quick-stats">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px;">
+                                <div style="text-align: center; padding: 15px; background: rgba(255,255,255,0.05); border-radius: 10px;">
+                                    <div style="font-size: 1.2rem; font-weight: 700; color: var(--success);">₦0</div>
+                                    <div style="font-size: 0.8rem; color: var(--text-muted);">Saved Today</div>
+                                </div>
+                                <div style="text-align: center; padding: 15px; background: rgba(255,255,255,0.05); border-radius: 10px;">
+                                    <div style="font-size: 1.2rem; font-weight: 700; color: var(--royal-blue);">0</div>
+                                    <div style="font-size: 0.8rem; color: var(--text-muted);">Data Purchases</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="main-panel">
+                        <div class="payment-form">
+                            <div class="form-header">
+                                <i class="fas fa-wifi"></i>
+                                <h3>Buy Data Plan</h3>
+                            </div>
+                            <form id="dataForm">
+                                <div class="form-group">
+                                    <label class="form-label">Select Network</label>
+                                    <div class="network-grid">
+                                        <div class="network-option active" data-network="MTN">
+                                            <div class="network-icon mtn">
+                                                <i class="fas fa-wifi"></i>
+                                            </div>
+                                            <span>MTN</span>
+                                        </div>
+                                        <div class="network-option" data-network="GLO">
+                                            <div class="network-icon glo">
+                                                <i class="fas fa-wifi"></i>
+                                            </div>
+                                            <span>Glo</span>
+                                        </div>
+                                        <div class="network-option" data-network="AIRTEL">
+                                            <div class="network-icon airtel">
+                                                <i class="fas fa-wifi"></i>
+                                            </div>
+                                            <span>Airtel</span>
+                                        </div>
+                                        <div class="network-option" data-network="9MOBILE">
+                                            <div class="network-icon etisalat">
+                                                <i class="fas fa-wifi"></i>
+                                            </div>
+                                            <span>9mobile</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label" for="phoneNumber">Phone Number</label>
+                                    <div class="input-with-icon">
+                                        <input type="tel" class="form-control" id="phoneNumber" placeholder="0800 000 0000" required>
+                                        <i class="fas fa-phone input-icon"></i>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Select Data Plan</label>
+                                    <div class="data-plans" id="dataPlans">
+                                        <!-- Data plans will be loaded dynamically -->
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label" for="paymentMethod">Payment Method</label>
+                                    <select class="form-control" id="paymentMethod">
+                                        <option value="wallet">Wallet Balance</option>
+                                        <option value="card">Debit Card</option>
+                                        <option value="bank">Bank Transfer</option>
+                                        <option value="usdt">USDT</option>
+                                    </select>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 16px;">
+                                    <i class="fas fa-wifi"></i> Buy Data Now
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <div class="activity-feed">
+                            <div class="activity-header">
+                                <i class="fas fa-history"></i>
+                                <h3>Recent Data Purchases</h3>
+                            </div>
+                            <div class="activity-list" id="recentData">
+                                <div class="activity-item" style="text-align: center; padding: 30px;">
+                                    <div class="activity-content">
+                                        <p style="color: var(--text-muted);">No recent data purchases</p>
+                                        <p class="text-muted">Your data purchase history will appear here</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="copyright">
+                <p>&copy; 2025 Creda Chain. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data plans for different networks
+        const dataPlans = {
+            'MTN': [
+                { amount: 100, data: '100MB', duration: '1 day', price: 100, popular: false },
+                { amount: 200, data: '350MB', duration: '3 days', price: 200, popular: false },
+                { amount: 500, data: '1GB', duration: '7 days', price: 500, popular: true },
+                { amount: 1000, data: '2GB', duration: '30 days', price: 1000, popular: false },
+                { amount: 2000, data: '4.5GB', duration: '30 days', price: 2000, popular: true },
+                { amount: 5000, data: '12GB', duration: '30 days', price: 5000, popular: false }
+            ],
+            'GLO': [
+                { amount: 100, data: '100MB', duration: '1 day', price: 100, popular: false },
+                { amount: 200, data: '400MB', duration: '3 days', price: 200, popular: false },
+                { amount: 500, data: '1.2GB', duration: '7 days', price: 500, popular: true },
+                { amount: 1000, data: '2.5GB', duration: '30 days', price: 1000, popular: false },
+                { amount: 2000, data: '5.8GB', duration: '30 days', price: 2000, popular: true },
+                { amount: 5000, data: '15GB', duration: '30 days', price: 5000, popular: false }
+            ],
+            'AIRTEL': [
+                { amount: 100, data: '100MB', duration: '1 day', price: 100, popular: false },
+                { amount: 200, data: '300MB', duration: '7 days', price: 200, popular: false },
+                { amount: 500, data: '750MB', duration: '14 days', price: 500, popular: true },
+                { amount: 1000, data: '1.5GB', duration: '30 days', price: 1000, popular: false },
+                { amount: 2000, data: '3.5GB', duration: '30 days', price: 2000, popular: true },
+                { amount: 5000, data: '10GB', duration: '30 days', price: 5000, popular: false }
+            ],
+            '9MOBILE': [
+                { amount: 100, data: '150MB', duration: '1 day', price: 100, popular: false },
+                { amount: 200, data: '400MB', duration: '3 days', price: 200, popular: false },
+                { amount: 500, data: '1GB', duration: '7 days', price: 500, popular: true },
+                { amount: 1000, data: '2.5GB', duration: '30 days', price: 1000, popular: false },
+                { amount: 2000, data: '6GB', duration: '30 days', price: 2000, popular: true },
+                { amount: 5000, data: '15GB', duration: '30 days', price: 5000, popular: false }
+            ]
+        };
+
+        async function fetchDataPageData() {
+            try {
+                // Set initial balance to 0.00
+                const userBalance = 0.00;
+                document.getElementById('balanceAmount').innerHTML = `₦${userBalance.toLocaleString()}`;
+                document.getElementById('userBalance').textContent = `Balance: ₦${userBalance.toLocaleString()}`;
+                
+                // Load default MTN plans
+                loadDataPlans('MTN');
+                
+                // Clear recent data purchases
+                document.getElementById('recentData').innerHTML = `
+                    <div class="activity-item" style="text-align: center; padding: 30px;">
+                        <div class="activity-content">
+                            <p style="color: var(--text-muted);">No recent data purchases</p>
+                            <p class="text-muted">Your data purchase history will appear here</p>
+                        </div>
+                    </div>
+                `;
+                
+            } catch (error) {
+                console.error('Error fetching data page data:', error);
+                // Fallback data
+                document.getElementById('balanceAmount').innerHTML = '₦0.00';
+                document.getElementById('userBalance').textContent = 'Balance: ₦0.00';
+                loadDataPlans('MTN');
+            }
+        }
+
+        function loadDataPlans(network) {
+            const plans = dataPlans[network] || [];
+            const plansHTML = plans.map(plan => `
+                <div class="data-plan" data-amount="${plan.amount}" data-data="${plan.data}">
+                    ${plan.popular ? '<div class="plan-badge">POPULAR</div>' : ''}
+                    <div class="plan-amount">${plan.data}</div>
+                    <div class="plan-duration">${plan.duration}</div>
+                    <div class="plan-price">₦${plan.price}</div>
+                </div>
+            `).join('');
+            
+            document.getElementById('dataPlans').innerHTML = plansHTML;
+            
+            // Add click events to data plans
+            document.querySelectorAll('.data-plan').forEach(plan => {
+                plan.addEventListener('click', function() {
+                    document.querySelectorAll('.data-plan').forEach(p => p.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        }
+
+        function getNetworkColor(network) {
+            const colors = {
+                'MTN': '#FFCC00',
+                'GLO': '#00CC00',
+                'AIRTEL': '#FF0000',
+                '9MOBILE': '#00CCFF'
+            };
+            return colors[network] || '#4169E1';
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            fetchDataPageData();
+            
+            // Network selection
+            document.querySelectorAll('.network-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('.network-option').forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                    const network = this.getAttribute('data-network');
+                    loadDataPlans(network);
+                });
+            });
+            
+            // Form submission
+            document.getElementById('dataForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const network = document.querySelector('.network-option.active').getAttribute('data-network');
+                const phone = document.getElementById('phoneNumber').value;
+                const selectedPlan = document.querySelector('.data-plan.active');
+                
+                if (!phone || !selectedPlan) {
+                    showError('Please select a network, enter phone number, and choose a data plan.');
+                    return;
+                }
+                
+                const dataAmount = selectedPlan.getAttribute('data-data');
+                const planPrice = selectedPlan.querySelector('.plan-price').textContent.replace('₦', '');
+                
+                if (confirm(`Confirm ${network} data purchase of ${dataAmount} for ₦${planPrice} to ${phone}?`)) {
+                    // Simulate API call
+                    const submitButton = this.querySelector('button[type="submit"]');
+                    const originalText = submitButton.innerHTML;
+                    submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+                    submitButton.disabled = true;
+                    
+                    setTimeout(() => {
+                        submitButton.innerHTML = originalText;
+                        submitButton.disabled = false;
+                        showSuccess(`✅ Data purchase successful! ${dataAmount} has been credited to ${phone}`);
+                        this.reset();
+                        document.querySelectorAll('.data-plan').forEach(plan => plan.classList.remove('active'));
+                        fetchDataPageData(); // Refresh data
+                    }, 2000);
+                }
+            });
+        });
+
+        function showError(message) {
+            // Create error toast
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: var(--danger);
+                color: white;
+                padding: 15px 20px;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                z-index: 1000;
+                max-width: 300px;
+                animation: slideIn 0.3s ease;
+            `;
+            toast.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 5000);
+        }
+
+        function showSuccess(message) {
+            // Create success toast
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: var(--success);
+                color: white;
+                padding: 15px 20px;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                z-index: 1000;
+                max-width: 300px;
+                animation: slideIn 0.3s ease;
+            `;
+            toast.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-check-circle"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
